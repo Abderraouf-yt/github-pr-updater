@@ -21,7 +21,7 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+              uses: actions/checkout@v7
 
             - name: Install PSScriptAnalyzer
               shell: pwsh
@@ -30,7 +30,7 @@ jobs:
             - name: Run PSScriptAnalyzer
               shell: pwsh
               run: |
-                  $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning,Error
+                  $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning,Error -Settings ./PSScriptAnalyzerSettings.psd1
                   if ($results) {
                     $results | Format-Table -AutoSize
                     Write-Error "PSScriptAnalyzer found $($results.Count) issue(s). Please fix them."
